@@ -4,5 +4,4 @@ This project is a duo java console application.
 
 # Design Patterns
 In this repository there are several structural and creational design patterns:
-
 #TODO: list the design patterns used.
