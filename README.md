@@ -28,4 +28,32 @@ classDiagram
         +int row
         +int col
     }
-    class
+    class Move {
+        +Position from
+        +Position to
+    }
+    class Piece {
+        <<interface>>
+        +getColor() Color
+        +canMoveBackward() boolean
+        +getSymbol() char
+    }
+    class Board {
+        +getPiece(Position) Piece
+        +placePiece(Position, Piece)
+        +movePiece(Move)
+        +removePiece(Position)
+        +legalMoves(Color) List~Move~
+        +copy() Board
+    }
+    class MoveStrategy {
+        <<interface>>
+        +chooseMove(Board, Color) Move
+    }
+
+    Board o-- Piece : holds
+    Piece --> Color
+    Move --> Position
+    MoveStrategy ..> Move : returns
+    MoveStrategy ..> Board : reads
+```
