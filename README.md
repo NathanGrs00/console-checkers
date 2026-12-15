@@ -57,3 +57,10 @@ classDiagram
     MoveStrategy ..> Move : returns
     MoveStrategy ..> Board : reads
 ```
+
+# Team
+
+| Name | GitHub |
+|---|---|
+| Nathan | [@NathanGrs00](https://github.com/NathanGrs00) |
+| Elmar | [@ellemaj](https://github.com/ellemaj) |
