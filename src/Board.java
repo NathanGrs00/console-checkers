@@ -33,7 +33,6 @@ public class Board {
 
     public List<Move> legalMoves(Color color) {
         List<Move> legalMoves = new ArrayList<>();
-        int rowStep = (color == Color.WHITE) ? -1 : 1;
 
         for (int row = 0; row < 8; row++) {
             for (int col = 0; col < 8; col++) {
@@ -44,34 +43,9 @@ public class Board {
                 if (piece.getColor() != color) {
                     continue;
                 }
-                Position from = new Position(row, col);
-                Position toLeft = new Position(row + rowStep, col - 1);
-                Position toRight = new Position(row + rowStep, col + 1);
-                Position backLeft = new Position(row - rowStep, col - 1);
-                Position backRight = new Position(row - rowStep, col + 1);
-
-                Move moveLeft = new Move(from, toLeft);
-                Move moveRight = new Move(from, toRight);
-                Move moveBackLeft = new Move(from, backLeft);
-                Move moveBackRight = new Move(from, backRight);
-
-                if (isEmptyOnBoard(toLeft)) {
-                    legalMoves.add(moveLeft);
-                }
-                if (isEmptyOnBoard(toRight)) {
-                    legalMoves.add(moveRight);
-                }
-                if (piece.canMoveBackward()) {
-                    if (isEmptyOnBoard(backLeft)) {
-                        legalMoves.add(moveBackLeft);
-                    }
-                    if (isEmptyOnBoard(backRight)) {
-                        legalMoves.add(moveBackRight);
-                    }
-                }
+                legalMoves.addAll(getLegalMovesForPiece(row, col, piece));
             }
         }
-
         return legalMoves;
     }
 
@@ -85,6 +59,38 @@ public class Board {
             }
         }
         return newBoard;
+    }
+
+    private List<Move> getLegalMovesForPiece(int row, int col, Piece piece) {
+        List<Move> legalMoves = new ArrayList<>();
+        int rowStep = (piece.getColor() == Color.WHITE) ? -1 : 1;
+
+        Position from = new Position(row, col);
+        Position toLeft = new Position(row + rowStep, col - 1);
+        Position toRight = new Position(row + rowStep, col + 1);
+        Position backLeft = new Position(row - rowStep, col - 1);
+        Position backRight = new Position(row - rowStep, col + 1);
+
+        Move moveLeft = new Move(from, toLeft);
+        Move moveRight = new Move(from, toRight);
+        Move moveBackLeft = new Move(from, backLeft);
+        Move moveBackRight = new Move(from, backRight);
+
+        if (isEmptyOnBoard(toLeft)) {
+            legalMoves.add(moveLeft);
+        }
+        if (isEmptyOnBoard(toRight)) {
+            legalMoves.add(moveRight);
+        }
+        if (piece.canMoveBackward()) {
+            if (isEmptyOnBoard(backLeft)) {
+                legalMoves.add(moveBackLeft);
+            }
+            if (isEmptyOnBoard(backRight)) {
+                legalMoves.add(moveBackRight);
+            }
+        }
+        return legalMoves;
     }
 
     private boolean isEmptyOnBoard(Position position) {
