@@ -6,7 +6,7 @@ class GameFacade {
 
     public void makeMove(Move move) {
         List<Move> legalMoves = board.legalMoves(currentPlayer);
-        if (legalMoves.equals(move)) {
+        if (legalMoves.contains(move)) {
             board.movePiece(move);
             currentPlayer = (currentPlayer == Color.WHITE) ? Color.BLACK : Color.WHITE;
         } else {
