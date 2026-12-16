@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.List;
 
 public class Board {
@@ -31,7 +32,34 @@ public class Board {
     }
 
     public List<Move> legalMoves(Color color) {
-        return null;
+        List<Move> legalMoves = new ArrayList<>();
+        int rowStep = (color == Color.WHITE) ? -1 : 1;
+
+        for (int row = 0; row < 8; row++) {
+            for (int col = 0; col < 8; col++) {
+                if (board[row][col] == null) {
+                    continue;
+                }
+                if (board[row][col].getColor() != color) {
+                    continue;
+                }
+                Position from = new Position(row, col);
+                Position toLeft = new Position(row + rowStep, col - 1);
+                Position toRight = new Position(row + rowStep, col + 1);
+
+                Move moveLeft = new Move(from, toLeft);
+                Move moveRight = new Move(from, toRight);
+
+                if (isEmptyOnBoard(toLeft)) {
+                    legalMoves.add(moveLeft);
+                }
+                if (isEmptyOnBoard(toRight)) {
+                    legalMoves.add(moveRight);
+                }
+            }
+        }
+
+        return legalMoves;
     }
 
     public Board copy() {
@@ -44,5 +72,12 @@ public class Board {
             }
         }
         return newBoard;
+    }
+
+    private boolean isEmptyOnBoard(Position position) {
+        int row = position.getRow();
+        int col = position.getCol();
+
+        return row >= 0 && row < 8 && col >= 0 && col < 8 && board[row][col] == null;
     }
 }
