@@ -14,4 +14,15 @@ public class Move {
     public Position getTo() {
         return to;
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        // equals takes an Object not a Move here:
+        // because Java's version takes an Object and .contains always calls an Object.
+        if (!(obj instanceof Move)) {
+            return false;
+        }
+        Move move = (Move) obj;
+        return (from.equals(move.from) && to.equals(move.to));
+    }
 }

@@ -14,4 +14,15 @@ public class Position {
     public int getCol() {
         return col;
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        // equals takes an Object not a Move here:
+        // because Java's version takes an Object and .contains always calls an Object.
+        if (!(obj instanceof Position)) {
+            return false;
+        }
+        Position position = (Position) obj;
+        return (row == position.row && col == position.col);
+    }
 }
