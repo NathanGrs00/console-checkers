@@ -30,7 +30,7 @@ public class Board {
         board[row][col] = null;
     }
 
-    public List<Move> getLegalMoves(Color color) {
+    public List<Move> legalMoves(Color color) {
         return null;
     }
 
