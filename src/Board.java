@@ -37,24 +37,37 @@ public class Board {
 
         for (int row = 0; row < 8; row++) {
             for (int col = 0; col < 8; col++) {
-                if (board[row][col] == null) {
+                Piece piece = board[row][col];
+                if (piece == null) {
                     continue;
                 }
-                if (board[row][col].getColor() != color) {
+                if (piece.getColor() != color) {
                     continue;
                 }
                 Position from = new Position(row, col);
                 Position toLeft = new Position(row + rowStep, col - 1);
                 Position toRight = new Position(row + rowStep, col + 1);
+                Position backLeft = new Position(row - rowStep, col - 1);
+                Position backRight = new Position(row - rowStep, col + 1);
 
                 Move moveLeft = new Move(from, toLeft);
                 Move moveRight = new Move(from, toRight);
+                Move moveBackLeft = new Move(from, backLeft);
+                Move moveBackRight = new Move(from, backRight);
 
                 if (isEmptyOnBoard(toLeft)) {
                     legalMoves.add(moveLeft);
                 }
                 if (isEmptyOnBoard(toRight)) {
                     legalMoves.add(moveRight);
+                }
+                if (piece.canMoveBackward()) {
+                    if (isEmptyOnBoard(backLeft)) {
+                        legalMoves.add(moveBackLeft);
+                    }
+                    if (isEmptyOnBoard(backRight)) {
+                        legalMoves.add(moveBackRight);
+                    }
                 }
             }
         }
