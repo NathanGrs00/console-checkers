@@ -4,7 +4,7 @@ import model.Color;
 import model.Move;
 
 public class GameOverState implements GameState {
-    private Color winner;
+    private final Color winner;
 
     public GameOverState(Color winner) {
         this.winner = winner;

@@ -19,7 +19,7 @@ public class Position {
 
     @Override
     public boolean equals(Object obj) {
-        // equals takes an Object not a model.Move here:
+        // equals takes an Object not a Position here:
         // because Java's version takes an Object and .contains always calls an Object.
         if (!(obj instanceof Position position)) {
             return false;

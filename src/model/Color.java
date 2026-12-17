@@ -8,5 +8,3 @@ public enum Color {
         return (this == Color.WHITE) ? Color.BLACK : Color.WHITE;
     }
 }
-
-
