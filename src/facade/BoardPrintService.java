@@ -1,3 +1,9 @@
+package facade;
+
+import model.Board;
+import model.Piece;
+import model.Position;
+
 public class BoardPrintService {
     public void printBoard(Board board) {
         System.out.println("  +-----------------+");

@@ -1,14 +1,15 @@
+package model;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class Board {
-    private Piece[][] board = new Piece[8][8];
+    private final Piece[][] board = new Piece[8][8];
 
     public Piece getPiece(Position position) {
         int row = position.getRow();
         int col = position.getCol();
-        Piece piece = board[row][col];
-        return piece;
+        return board[row][col];
     }
 
     public void placePiece(Position position, Piece piece) {

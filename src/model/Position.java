@@ -1,3 +1,5 @@
+package model;
+
 public class Position {
     private final int row;
     private final int col;
@@ -17,12 +19,11 @@ public class Position {
 
     @Override
     public boolean equals(Object obj) {
-        // equals takes an Object not a Move here:
+        // equals takes an Object not a model.Move here:
         // because Java's version takes an Object and .contains always calls an Object.
-        if (!(obj instanceof Position)) {
+        if (!(obj instanceof Position position)) {
             return false;
         }
-        Position position = (Position) obj;
         return (row == position.row && col == position.col);
     }
 }

@@ -1,6 +1,12 @@
+package facade;
+
+import model.Board;
+import model.Color;
+import model.Move;
+
 import java.util.List;
 
-class GameFacade {
+public class GameFacade {
     private final InputParseService parser = new InputParseService();
     private final BoardPrintService printer = new BoardPrintService();
     private final Board board = new Board();

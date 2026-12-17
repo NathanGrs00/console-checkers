@@ -1,3 +1,8 @@
+package facade;
+
+import model.Move;
+import model.Position;
+
 public class InputParseService {
     public Move parseMove(String userText) {
         userText = userText.toLowerCase();

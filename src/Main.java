@@ -1,3 +1,5 @@
+import facade.GameFacade;
+
 import java.util.Scanner;
 
 class Main {
