@@ -33,8 +33,7 @@ public class MultiJumpState implements GameState {
             return;
         }
 
-        Color opponent = (color == Color.WHITE) ? Color.BLACK : Color.WHITE;
-        List<Move> opponentMoves = board.legalMoves(opponent);
+        List<Move> opponentMoves = board.legalMoves(color.getOpponent());
         if (opponentMoves.isEmpty()) {
             this.facade.changeState(new GameOverState(color));
             return;

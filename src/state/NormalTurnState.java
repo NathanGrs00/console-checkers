@@ -25,7 +25,7 @@ abstract class NormalTurnState implements GameState {
         if (legalMoves.contains(move)) {
             board.movePiece(move);
 
-            if (Math.abs(move.getFrom().getRow() - move.getTo().getRow()) == 2) {
+            if (move.isCapture()) {
                 List<Move> multiJumpMoves = board.capturesFromPosition(move.getTo());
                 if (!multiJumpMoves.isEmpty()) {
                     this.facade.changeState(new MultiJumpState(this.facade, nextState(), multiJumpMoves, color));
@@ -33,8 +33,7 @@ abstract class NormalTurnState implements GameState {
                 }
             }
 
-            Color opponent = (this.color == Color.WHITE) ? Color.BLACK : Color.WHITE;
-            List<Move> opponentMoves = board.legalMoves(opponent);
+            List<Move> opponentMoves = board.legalMoves(color.getOpponent());
             if (opponentMoves.isEmpty()) {
                 this.facade.changeState(new GameOverState(color));
                 return;
