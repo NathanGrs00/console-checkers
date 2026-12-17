@@ -4,7 +4,6 @@ import facade.GameFacade;
 import model.Board;
 import model.Color;
 import model.Move;
-
 import java.util.List;
 
 public class MultiJumpState implements GameState {
