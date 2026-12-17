@@ -22,7 +22,7 @@ public class Board {
         Position from = move.getFrom();
         Position to = move.getTo();
         Piece piece = getPiece(from);
-        if (Math.abs(from.getRow() - to.getRow()) == 2) {
+        if (move.isCapture()) {
             removePiece(getHalfwayPosition(move));
         }
         removePiece(from);
@@ -56,7 +56,11 @@ public class Board {
     }
 
     public List<Move> capturesFromPosition(Position position) {
-        return findCaptures(position.getRow(), position.getCol(), getPiece(position));
+        Piece piece = getPiece(position);
+        if (piece == null) {
+            throw new IllegalArgumentException("No piece at the given position.");
+        }
+        return findCaptures(position.getRow(), position.getCol(), piece);
     }
 
     public Board copy() {
