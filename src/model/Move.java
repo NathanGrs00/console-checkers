@@ -26,4 +26,8 @@ public class Move {
         }
         return (from.equals(move.from) && to.equals(move.to));
     }
+
+    public boolean isCapture() {
+        return Math.abs(from.getRow() - to.getRow()) == 2;
+    }
 }
