@@ -55,6 +55,10 @@ public class Board {
         return legalMoves;
     }
 
+    public List<Move> capturesFromPosition(Position position) {
+        return findCaptures(position.getRow(), position.getCol(), getPiece(position));
+    }
+
     public Board copy() {
         Board newBoard = new Board();
         for (int row = 0; row < 8; row++) {
