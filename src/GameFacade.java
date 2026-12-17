@@ -10,7 +10,7 @@ class GameFacade {
         List<Move> legalMoves = board.legalMoves(currentPlayer);
         if (legalMoves.contains(move)) {
             board.movePiece(move);
-            currentPlayer = (currentPlayer == Color.WHITE) ? Color.BLACK : Color.WHITE;
+            currentPlayer = opponentColor();
         } else {
             throw new IllegalArgumentException("Illegal move");
         }
@@ -37,12 +37,13 @@ class GameFacade {
         System.out.println("    a b c d e f g h");
     }
 
-    public void checkGameEnd() {
-
+    public boolean checkGameEnd() {
+        List<Move> legalMoves = board.legalMoves(currentPlayer);
+        return legalMoves.isEmpty();
     }
 
-    public void getWinner() {
-
+    public Color getWinner() {
+        return opponentColor();
     }
 
     private Move parseMove(String userText) {
@@ -68,5 +69,9 @@ class GameFacade {
             throw new IllegalArgumentException("Not in the grid. Columns are a-h and rows are 1-8.");
         }
         return new Position(row, col);
+    }
+
+    private Color opponentColor() {
+        return (currentPlayer == Color.WHITE) ? Color.BLACK : Color.WHITE;
     }
 }
