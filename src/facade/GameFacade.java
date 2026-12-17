@@ -3,24 +3,18 @@ package facade;
 import model.Board;
 import model.Color;
 import model.Move;
-
-import java.util.List;
+import state.GameState;
+import state.WhiteTurnState;
 
 public class GameFacade {
     private final InputParseService parser = new InputParseService();
     private final BoardPrintService printer = new BoardPrintService();
     private final Board board = new Board();
-    private Color currentPlayer = Color.WHITE;
+    private GameState gameState = new WhiteTurnState(this);
 
     public void makeMove(String userText) {
         Move move = parser.parseMove(userText);
-        List<Move> legalMoves = board.legalMoves(currentPlayer);
-        if (legalMoves.contains(move)) {
-            board.movePiece(move);
-            currentPlayer = opponentColor();
-        } else {
-            throw new IllegalArgumentException("Illegal move");
-        }
+        gameState.makeMove(move);
     }
 
     public void showBoard() {
@@ -28,15 +22,18 @@ public class GameFacade {
     }
 
     public boolean checkGameEnd() {
-        List<Move> legalMoves = board.legalMoves(currentPlayer);
-        return legalMoves.isEmpty();
+        return gameState.checkGameEnd();
     }
 
     public Color getWinner() {
-        return opponentColor();
+        return gameState.getWinner();
     }
 
-    private Color opponentColor() {
-        return (currentPlayer == Color.WHITE) ? Color.BLACK : Color.WHITE;
+    public void changeState(GameState state) {
+        this.gameState = state;
+    }
+
+    public Board getBoard() {
+        return board;
     }
 }
