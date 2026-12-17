@@ -21,6 +21,12 @@ public class Board {
         Position from = move.getFrom();
         Position to = move.getTo();
         Piece piece = getPiece(from);
+        if (Math.abs(from.getRow() - to.getRow()) == 2) {
+            int capturedRow = (from.getRow() + to.getRow()) / 2;
+            int capturedCol = (from.getCol() + to.getCol()) / 2;
+            Position capturedPosition = new Position(capturedRow, capturedCol);
+            removePiece(capturedPosition);
+        }
         removePiece(from);
         placePiece(to, piece);
     }
@@ -33,7 +39,7 @@ public class Board {
 
     public List<Move> legalMoves(Color color) {
         List<Move> legalMoves = new ArrayList<>();
-
+        List<Move> captures = new ArrayList<>();
         for (int row = 0; row < 8; row++) {
             for (int col = 0; col < 8; col++) {
                 Piece piece = board[row][col];
@@ -44,8 +50,10 @@ public class Board {
                     continue;
                 }
                 legalMoves.addAll(getLegalMovesForPiece(row, col, piece));
+                captures.addAll(findCaptures(row, col, piece));
             }
         }
+        if (!captures.isEmpty()) return captures;
         return legalMoves;
     }
 
@@ -91,6 +99,43 @@ public class Board {
             }
         }
         return legalMoves;
+    }
+
+    private List<Move> findCaptures(int row, int col, Piece piece) {
+        List<Move> captures = new ArrayList<>();
+        int rowStep = (piece.getColor() == Color.WHITE) ? -1 : 1;
+
+        Position from = new Position(row, col);
+        Position left = new Position(row + rowStep, col - 1);
+        Position right = new Position(row + rowStep, col + 1);
+        Position backLeft = new Position(row - rowStep, col - 1);
+        Position backRight = new Position(row - rowStep, col + 1);
+
+        Position farLeft = new Position(row + 2 * rowStep, col - 2);
+        Position farRight = new Position(row + 2 * rowStep, col + 2);
+        Position backFarLeft = new Position(row - 2 * rowStep, col - 2);
+        Position backFarRight = new Position(row - 2 * rowStep, col + 2);
+
+        if (isEmptyOnBoard(farLeft) && hasOpponent(left, piece.getColor())) {
+            captures.add(new Move(from, farLeft));
+        }
+        if (isEmptyOnBoard(farRight) && hasOpponent(right, piece.getColor())) {
+            captures.add(new Move(from, farRight));
+        }
+        if (piece.canMoveBackward()) {
+            if (isEmptyOnBoard(backFarLeft) && hasOpponent(backLeft, piece.getColor())) {
+                captures.add(new Move(from, backFarLeft));
+            }
+            if (isEmptyOnBoard(backFarRight) && hasOpponent(backRight, piece.getColor())) {
+                captures.add(new Move(from, backFarRight));
+            }
+        }
+
+        return captures;
+    }
+
+    private boolean hasOpponent(Position position, Color color) {
+        return getPiece(position) != null && getPiece(position).getColor() != color;
     }
 
     private boolean isEmptyOnBoard(Position position) {
