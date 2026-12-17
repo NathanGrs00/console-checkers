@@ -22,10 +22,7 @@ public class Board {
         Position to = move.getTo();
         Piece piece = getPiece(from);
         if (Math.abs(from.getRow() - to.getRow()) == 2) {
-            int capturedRow = (from.getRow() + to.getRow()) / 2;
-            int capturedCol = (from.getCol() + to.getCol()) / 2;
-            Position capturedPosition = new Position(capturedRow, capturedCol);
-            removePiece(capturedPosition);
+            removePiece(getHalfwayPosition(move));
         }
         removePiece(from);
         placePiece(to, piece);
@@ -79,23 +76,22 @@ public class Board {
         Position backLeft = new Position(row - rowStep, col - 1);
         Position backRight = new Position(row - rowStep, col + 1);
 
+        List<Move> candidates = new ArrayList<>();
         Move moveLeft = new Move(from, toLeft);
         Move moveRight = new Move(from, toRight);
         Move moveBackLeft = new Move(from, backLeft);
         Move moveBackRight = new Move(from, backRight);
 
-        if (isEmptyOnBoard(toLeft)) {
-            legalMoves.add(moveLeft);
-        }
-        if (isEmptyOnBoard(toRight)) {
-            legalMoves.add(moveRight);
-        }
+        candidates.add(moveLeft);
+        candidates.add(moveRight);
         if (piece.canMoveBackward()) {
-            if (isEmptyOnBoard(backLeft)) {
-                legalMoves.add(moveBackLeft);
-            }
-            if (isEmptyOnBoard(backRight)) {
-                legalMoves.add(moveBackRight);
+            candidates.add(moveBackLeft);
+            candidates.add(moveBackRight);
+        }
+
+        for (Move move : candidates) {
+            if (isEmptyOnBoard(move.getTo())) {
+                legalMoves.add(move);
             }
         }
         return legalMoves;
@@ -106,28 +102,25 @@ public class Board {
         int rowStep = (piece.getColor() == Color.WHITE) ? -1 : 1;
 
         Position from = new Position(row, col);
-        Position left = new Position(row + rowStep, col - 1);
-        Position right = new Position(row + rowStep, col + 1);
-        Position backLeft = new Position(row - rowStep, col - 1);
-        Position backRight = new Position(row - rowStep, col + 1);
-
         Position farLeft = new Position(row + 2 * rowStep, col - 2);
         Position farRight = new Position(row + 2 * rowStep, col + 2);
         Position backFarLeft = new Position(row - 2 * rowStep, col - 2);
         Position backFarRight = new Position(row - 2 * rowStep, col + 2);
 
-        if (isEmptyOnBoard(farLeft) && hasOpponent(left, piece.getColor())) {
-            captures.add(new Move(from, farLeft));
-        }
-        if (isEmptyOnBoard(farRight) && hasOpponent(right, piece.getColor())) {
-            captures.add(new Move(from, farRight));
-        }
+        List<Move> candidates = new ArrayList<>();
+        candidates.add(new Move(from, farLeft));
+        candidates.add(new Move(from, farRight));
         if (piece.canMoveBackward()) {
-            if (isEmptyOnBoard(backFarLeft) && hasOpponent(backLeft, piece.getColor())) {
-                captures.add(new Move(from, backFarLeft));
-            }
-            if (isEmptyOnBoard(backFarRight) && hasOpponent(backRight, piece.getColor())) {
-                captures.add(new Move(from, backFarRight));
+            candidates.add(new Move(from, backFarLeft));
+            candidates.add(new Move(from, backFarRight));
+        }
+
+        for (Move candidate : candidates) {
+            if (isEmptyOnBoard(candidate.getTo())) {
+                Position halfway = getHalfwayPosition(candidate);
+                if (hasOpponent(halfway, piece.getColor())) {
+                    captures.add(candidate);
+                }
             }
         }
 
@@ -143,5 +136,13 @@ public class Board {
         int col = position.getCol();
 
         return row >= 0 && row < 8 && col >= 0 && col < 8 && board[row][col] == null;
+    }
+
+    private Position getHalfwayPosition(Move move) {
+        Position from = move.getFrom();
+        Position to = move.getTo();
+        int capturedRow = (from.getRow() + to.getRow()) / 2;
+        int capturedCol = (from.getCol() + to.getCol()) / 2;
+        return new Position(capturedRow, capturedCol);
     }
 }
