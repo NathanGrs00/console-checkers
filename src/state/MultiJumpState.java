@@ -10,9 +10,11 @@ public class MultiJumpState implements GameState {
     private GameFacade facade;
     private List<Move> allowedCaptures;
     private Color color;
+    private GameState nextState;
 
-    public MultiJumpState(GameFacade facade, List<Move> multiJumpMoves, Color currentPlayer) {
+    public MultiJumpState(GameFacade facade, GameState nextState, List<Move> multiJumpMoves, Color currentPlayer) {
         this.facade = facade;
+        this.nextState = nextState;
         this.allowedCaptures = multiJumpMoves;
         this.color = currentPlayer;
     }
@@ -27,7 +29,7 @@ public class MultiJumpState implements GameState {
         board.movePiece(move);
         List<Move> newCaptures = board.capturesFromPosition(move.getTo());
         if (!newCaptures.isEmpty()) {
-            this.facade.changeState(new MultiJumpState(facade, newCaptures, color));
+            this.facade.changeState(new MultiJumpState(facade, nextState, newCaptures, color));
             return;
         }
 
@@ -37,11 +39,8 @@ public class MultiJumpState implements GameState {
             this.facade.changeState(new GameOverState(color));
             return;
         }
-        if (color == Color.WHITE) {
-            this.facade.changeState(new BlackTurnState(facade));
-        } else {
-            this.facade.changeState(new WhiteTurnState(facade));
-        }
+
+        this.facade.changeState(nextState);
     }
 
     @Override
