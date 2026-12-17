@@ -7,12 +7,12 @@ import model.Move;
 import java.util.List;
 
 abstract class NormalTurnState implements GameState {
-    protected GameFacade facade;
-    private Color color;
+    protected final GameFacade facade;
+    private final Color color;
 
     abstract GameState nextState();
 
-    public NormalTurnState(GameFacade facade, Color color) {
+    protected NormalTurnState(GameFacade facade, Color color) {
         this.color = color;
         this.facade = facade;
     }

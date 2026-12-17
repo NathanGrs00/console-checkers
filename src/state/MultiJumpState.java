@@ -7,10 +7,10 @@ import model.Move;
 import java.util.List;
 
 public class MultiJumpState implements GameState {
-    private GameFacade facade;
-    private List<Move> allowedCaptures;
-    private Color color;
-    private GameState nextState;
+    private final GameFacade facade;
+    private final List<Move> allowedCaptures;
+    private final Color color;
+    private final GameState nextState;
 
     public MultiJumpState(GameFacade facade, GameState nextState, List<Move> multiJumpMoves, Color currentPlayer) {
         this.facade = facade;

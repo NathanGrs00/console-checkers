@@ -4,12 +4,14 @@ import model.Board;
 import model.Piece;
 import model.Position;
 
+import static model.Board.SIZE;
+
 public class BoardPrintService {
     public void printBoard(Board board) {
         System.out.println("  +-----------------+");
-        for (int row = 0; row < 8; row++) {
-            System.out.print(8 - row + " | ");
-            for (int col = 0; col < 8; col++) {
+        for (int row = 0; row < SIZE; row++) {
+            System.out.print(SIZE - row + " | ");
+            for (int col = 0; col < SIZE; col++) {
                 Position position = new Position(row, col);
                 Piece piece = board.getPiece(position);
                 if (piece != null) {

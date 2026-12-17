@@ -4,7 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Board {
-    private final Piece[][] board = new Piece[8][8];
+    public static final int SIZE = 8;
+    private final Piece[][] board = new Piece[SIZE][SIZE];
 
     public Piece getPiece(Position position) {
         int row = position.getRow();
@@ -38,8 +39,8 @@ public class Board {
     public List<Move> legalMoves(Color color) {
         List<Move> legalMoves = new ArrayList<>();
         List<Move> captures = new ArrayList<>();
-        for (int row = 0; row < 8; row++) {
-            for (int col = 0; col < 8; col++) {
+        for (int row = 0; row < SIZE; row++) {
+            for (int col = 0; col < SIZE; col++) {
                 Piece piece = board[row][col];
                 if (piece == null) {
                     continue;
@@ -65,8 +66,8 @@ public class Board {
 
     public Board copy() {
         Board newBoard = new Board();
-        for (int row = 0; row < 8; row++) {
-            for (int col = 0; col < 8; col++) {
+        for (int row = 0; row < SIZE; row++) {
+            for (int col = 0; col < SIZE; col++) {
                 Piece piece = board[row][col];
                 Position position = new Position(row, col);
                 newBoard.placePiece(position, piece);
@@ -144,7 +145,7 @@ public class Board {
         int row = position.getRow();
         int col = position.getCol();
 
-        return row >= 0 && row < 8 && col >= 0 && col < 8 && board[row][col] == null;
+        return row >= 0 && row < SIZE && col >= 0 && col < SIZE && board[row][col] == null;
     }
 
     private Position getHalfwayPosition(Move move) {
