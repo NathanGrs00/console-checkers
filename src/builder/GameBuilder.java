@@ -12,7 +12,7 @@ public class GameBuilder {
     }
 
     public GameFacade build() {
-        Board board = new Board();
+        Board board = new Board(forceCaptureEnabled);
         GameFacade facade = new GameFacade(board);
         return facade;
     }
