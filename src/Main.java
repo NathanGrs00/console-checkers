@@ -1,3 +1,4 @@
+import builder.GameBuilder;
 import facade.GameFacade;
 import facade.PlayerMenuService;
 import model.Color;
@@ -7,13 +8,13 @@ import java.util.Scanner;
 
 class Main {
     public static void main(String[] args) {
-        // One Scanner for the whole console, shared by the menu and the human players.
         Scanner scanner = new Scanner(System.in);
         PlayerMenuService menu = new PlayerMenuService(scanner);
         Player whitePlayer = menu.askPlayerType(Color.WHITE).createFactory(scanner).createPlayer(Color.WHITE);
         Player blackPlayer = menu.askPlayerType(Color.BLACK).createFactory(scanner).createPlayer(Color.BLACK);
 
-        GameFacade facade = new GameFacade(whitePlayer, blackPlayer);
+        GameBuilder builder = new GameBuilder();
+        GameFacade facade = builder.build();
         facade.showBoard();
 
         while (true) {
