@@ -9,8 +9,12 @@ import state.WhiteTurnState;
 public class GameFacade {
     private final InputParseService parser = new InputParseService();
     private final BoardPrintService printer = new BoardPrintService();
-    private final Board board = new Board();
+    private final Board board;
     private GameState gameState = new WhiteTurnState(this);
+
+    public GameFacade(Board board) {
+        this.board = board;
+    }
 
     public void makeMove(String userText) {
         Move move = parser.parseMove(userText);

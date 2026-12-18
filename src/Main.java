@@ -1,10 +1,12 @@
+import builder.GameBuilder;
 import facade.GameFacade;
 
 import java.util.Scanner;
 
 class Main {
     public static void main(String[] args) {
-        GameFacade facade = new GameFacade();
+        GameBuilder builder = new GameBuilder();
+        GameFacade facade = builder.build();
         facade.showBoard();
         Scanner scanner = new Scanner(System.in);
 
