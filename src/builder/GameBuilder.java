@@ -12,6 +12,7 @@ import player.Player;
 import java.util.Scanner;
 
 public class GameBuilder implements Builder {
+    private static final int STARTING_ROWS = 3;
     private final PieceFactory pieceFactory = new ManFactory();
     private Scanner scanner;
     private boolean forceCaptureEnabled = true;
@@ -58,8 +59,8 @@ public class GameBuilder implements Builder {
     }
 
     private void addPieces(Board board) {
-        placePieces(board, 0, 3, Color.BLACK);
-        placePieces(board, Board.SIZE - 3, Board.SIZE, Color.WHITE);
+        placePieces(board, 0, STARTING_ROWS, Color.BLACK);
+        placePieces(board, Board.SIZE - STARTING_ROWS, Board.SIZE, Color.WHITE);
     }
 
     private void placePieces(Board board, int firstRow, int endRow, Color color) {
