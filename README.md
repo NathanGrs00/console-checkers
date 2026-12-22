@@ -58,7 +58,7 @@ classDiagram
     }
     class MoveStrategy {
         <<interface>>
-        +chooseMove(Board, Color) Move
+        +chooseMove(Board, List~Move~, Color) Move
     }
 
     Board o-- Piece : holds
