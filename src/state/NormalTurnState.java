@@ -42,7 +42,17 @@ abstract class NormalTurnState implements GameState {
             this.facade.changeState(nextState());
 
         } else {
-            throw new IllegalArgumentException("Illegal move");
+            boolean onlyCaptures = !legalMoves.isEmpty();
+            for (Move legalMove : legalMoves) {
+                if (!legalMove.isCapture()) {
+                    onlyCaptures = false;
+                    break;
+                }
+            }
+            if (onlyCaptures && !move.isCapture()) {
+                throw new IllegalArgumentException("You must make a capture!");
+            }
+            throw new IllegalArgumentException("Illegal move.");
         }
     }
 
