@@ -6,6 +6,11 @@ import java.util.List;
 public class Board {
     public static final int SIZE = 8;
     private final Piece[][] board = new Piece[SIZE][SIZE];
+    private final boolean forceCaptureEnabled;
+
+    public Board(boolean forceCaptureEnabled) {
+        this.forceCaptureEnabled = forceCaptureEnabled;
+    }
 
     public Piece getPiece(Position position) {
         int row = position.getRow();
@@ -52,8 +57,12 @@ public class Board {
                 captures.addAll(findCaptures(row, col, piece));
             }
         }
-        if (!captures.isEmpty()) return captures;
-        return legalMoves;
+        if (forceCaptureEnabled) {
+            if (!captures.isEmpty()) return captures;
+        }
+        List<Move> allMoves = new ArrayList<>(legalMoves);
+        allMoves.addAll(captures);
+        return allMoves;
     }
 
     public List<Move> capturesFromPosition(Position position) {
@@ -65,7 +74,7 @@ public class Board {
     }
 
     public Board copy() {
-        Board newBoard = new Board();
+        Board newBoard = new Board(forceCaptureEnabled);
         for (int row = 0; row < SIZE; row++) {
             for (int col = 0; col < SIZE; col++) {
                 Piece piece = board[row][col];

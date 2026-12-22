@@ -12,12 +12,13 @@ import java.util.List;
 public class GameFacade {
     private final InputParseService parser = new InputParseService();
     private final BoardPrintService printer = new BoardPrintService();
-    private final Board board = new Board();
+    private final Board board;
     private final Player whitePlayer;
     private final Player blackPlayer;
     private GameState gameState = new WhiteTurnState(this);
 
-    public GameFacade(Player whitePlayer, Player blackPlayer) {
+    public GameFacade(Board board, Player whitePlayer, Player blackPlayer) {
+        this.board = board;
         this.whitePlayer = whitePlayer;
         this.blackPlayer = blackPlayer;
     }
