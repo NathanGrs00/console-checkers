@@ -18,9 +18,14 @@ abstract class NormalTurnState implements GameState {
     }
 
     @Override
+    public List<Move> legalMoves() {
+        return this.facade.getBoard().legalMoves(this.color);
+    }
+
+    @Override
     public void makeMove(Move move) {
         Board board = this.facade.getBoard();
-        List<Move> legalMoves = board.legalMoves(this.color);
+        List<Move> legalMoves = legalMoves();
 
         if (legalMoves.contains(move)) {
             board.movePiece(move);

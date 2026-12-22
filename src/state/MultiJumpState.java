@@ -15,14 +15,19 @@ public class MultiJumpState implements GameState {
     public MultiJumpState(GameFacade facade, GameState nextState, List<Move> multiJumpMoves, Color currentPlayer) {
         this.facade = facade;
         this.nextState = nextState;
-        this.allowedCaptures = multiJumpMoves;
+        this.allowedCaptures = List.copyOf(multiJumpMoves);
         this.color = currentPlayer;
+    }
+
+    @Override
+    public List<Move> legalMoves() {
+        return allowedCaptures;
     }
 
     @Override
     public void makeMove(Move move) {
         Board board = facade.getBoard();
-        if (!allowedCaptures.contains(move)) {
+        if (!legalMoves().contains(move)) {
             throw new IllegalArgumentException("You must continue capturing with the same piece.");
         }
 
