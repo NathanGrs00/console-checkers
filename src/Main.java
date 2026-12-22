@@ -2,7 +2,6 @@ import builder.GameBuilder;
 import facade.GameFacade;
 import facade.PlayerMenuService;
 import model.Color;
-import player.Player;
 
 import java.util.Scanner;
 
@@ -10,11 +9,10 @@ class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         PlayerMenuService menu = new PlayerMenuService(scanner);
-        Player whitePlayer = menu.askPlayerType(Color.WHITE).createFactory(scanner).createPlayer(Color.WHITE);
-        Player blackPlayer = menu.askPlayerType(Color.BLACK).createFactory(scanner).createPlayer(Color.BLACK);
-
-        GameBuilder builder = new GameBuilder();
-        GameFacade facade = builder.build();
+        GameFacade facade = new GameBuilder()
+                                .setPlayers(menu.askPlayerType(Color.WHITE), menu.askPlayerType(Color.BLACK))
+                                .setScanner(scanner)
+                                .build();
         facade.showBoard();
 
         while (true) {
