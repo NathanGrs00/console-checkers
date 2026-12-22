@@ -26,8 +26,8 @@ public class GameBuilder implements Builder {
         if (whitePlayerChoice == null || blackPlayerChoice == null) {
             throw new IllegalStateException("Players must be set before building the game.");
         }
-        Player whitePlayer = whitePlayerChoice.createFactory(scanner).createPlayer(Color.WHITE);
-        Player blackPlayer = blackPlayerChoice.createFactory(scanner).createPlayer(Color.BLACK);
+        Player whitePlayer = createPlayer(whitePlayerChoice, Color.WHITE);
+        Player blackPlayer = createPlayer(blackPlayerChoice, Color.BLACK);
         Board board = new Board(forceCaptureEnabled);
         addPieces(board);
         GameFacade facade = new GameFacade(board, whitePlayer, blackPlayer);
@@ -53,15 +53,20 @@ public class GameBuilder implements Builder {
         return this;
     }
 
+    private Player createPlayer(PlayerType choice, Color color) {
+        return choice.createFactory(scanner).createPlayer(color);
+    }
+
     private void addPieces(Board board) {
-        for (int row = 0; row < Board.SIZE; row++) {
+        placePieces(board, 0, 3, Color.BLACK);
+        placePieces(board, Board.SIZE - 3, Board.SIZE, Color.WHITE);
+    }
+
+    private void placePieces(Board board, int firstRow, int endRow, Color color) {
+        for (int row = firstRow; row < endRow; row++) {
             for (int col = 0; col < Board.SIZE; col++) {
                 if ((row + col) % 2 == 1) {
-                    if (row < 3) {
-                        board.placePiece(new Position(row, col), pieceFactory.createPiece(Color.BLACK));
-                    } else if (row > 4) {
-                        board.placePiece(new Position(row, col), pieceFactory.createPiece(Color.WHITE));
-                    }
+                    board.placePiece(new Position(row, col), pieceFactory.createPiece(color));
                 }
             }
         }
