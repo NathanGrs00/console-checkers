@@ -3,6 +3,7 @@ package facade;
 import model.Board;
 import model.Color;
 import model.Move;
+import player.Player;
 import state.GameState;
 import state.WhiteTurnState;
 
@@ -12,7 +13,14 @@ public class GameFacade {
     private final InputParseService parser = new InputParseService();
     private final BoardPrintService printer = new BoardPrintService();
     private final Board board = new Board();
+    private final Player whitePlayer;
+    private final Player blackPlayer;
     private GameState gameState = new WhiteTurnState(this);
+
+    public GameFacade(Player whitePlayer, Player blackPlayer) {
+        this.whitePlayer = whitePlayer;
+        this.blackPlayer = blackPlayer;
+    }
 
     public void makeMove(String userText) {
         Move move = parser.parseMove(userText);
@@ -33,6 +41,10 @@ public class GameFacade {
 
     public List<Move> getLegalMoves() {
         return gameState.legalMoves();
+    }
+
+    public Player getPlayer(Color color) {
+        return (color == Color.WHITE) ? whitePlayer : blackPlayer;
     }
 
     public void changeState(GameState state) {

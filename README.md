@@ -46,6 +46,9 @@ classDiagram
         +canMoveBackward() boolean
         +getSymbol() char
     }
+    class Man {
+        -Color color
+    }
     class Board {
         +int SIZE$
         +getPiece(Position) Piece
@@ -62,6 +65,7 @@ classDiagram
     }
 
     Board o-- Piece : holds
+    Man ..|> Piece
     Piece --> Color
     Move --> Position
     MoveStrategy ..> Move : returns
