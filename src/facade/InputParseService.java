@@ -10,8 +10,8 @@ public class InputParseService {
         if (parts.length != 2) {
             throw new IllegalArgumentException("Invalid move format, please use the format 'from-to', e.g., 'a3-b4'");
         }
-        Position from = parsePosition(parts[0]);
-        Position to = parsePosition(parts[1]);
+        Position from = parsePosition(parts[0].trim());
+        Position to = parsePosition(parts[1].trim());
         return new Move(from, to);
     }
 
