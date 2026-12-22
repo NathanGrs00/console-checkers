@@ -6,6 +6,8 @@ import model.Move;
 import state.GameState;
 import state.WhiteTurnState;
 
+import java.util.List;
+
 public class GameFacade {
     private final InputParseService parser = new InputParseService();
     private final BoardPrintService printer = new BoardPrintService();
@@ -27,6 +29,10 @@ public class GameFacade {
 
     public Color getWinner() {
         return gameState.getWinner();
+    }
+
+    public List<Move> getLegalMoves() {
+        return gameState.legalMoves();
     }
 
     public void changeState(GameState state) {
