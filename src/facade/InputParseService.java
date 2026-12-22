@@ -2,6 +2,7 @@ package facade;
 
 import model.Move;
 import model.Position;
+import static model.Board.SIZE;
 
 public class InputParseService {
     public Move parseMove(String userText) {
@@ -23,8 +24,8 @@ public class InputParseService {
         char rowChar = userText.charAt(1);
         // Subtracting the column letter by 'a' gets a value which is also our (0-7) column index.
         int col = colChar - 'a';
-        int row = 8 - Character.getNumericValue(rowChar);
-        if (col < 0 || col > 7 || row < 0 || row > 7) {
+        int row = SIZE - Character.getNumericValue(rowChar);
+        if (col < 0 || col > SIZE - 1 || row < 0 || row > SIZE - 1) {
             throw new IllegalArgumentException("Not in the grid. Columns are a-h and rows are 1-8.");
         }
         return new Position(row, col);

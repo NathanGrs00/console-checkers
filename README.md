@@ -15,7 +15,7 @@ This repository uses creational, structural and behavioral design patterns from 
 | Behavioral | [Strategy](https://refactoring.guru/design-patterns/strategy) | [#6 Choose moves for human and computer players](https://github.com/NathanGrs00/console-checkers/issues/6) |
 
 ## Shared classes agreement
-These classes are agreed on before the work is split, so both sides can work in parallel.
+These classes are agreed on before the work is split, so both sides can work in parallel. They live in the `model` package.
 
 ```mermaid
 classDiagram
@@ -23,14 +23,22 @@ classDiagram
         <<enumeration>>
         WHITE
         BLACK
+        +getOpponent() Color
     }
     class Position {
-        +int row
-        +int col
+        -int row
+        -int col
+        +getRow() int
+        +getCol() int
+        +equals(Object) boolean
     }
     class Move {
-        +Position from
-        +Position to
+        -Position from
+        -Position to
+        +getFrom() Position
+        +getTo() Position
+        +isCapture() boolean
+        +equals(Object) boolean
     }
     class Piece {
         <<interface>>
@@ -39,16 +47,18 @@ classDiagram
         +getSymbol() char
     }
     class Board {
+        +int SIZE$
         +getPiece(Position) Piece
         +placePiece(Position, Piece)
         +movePiece(Move)
         +removePiece(Position)
         +legalMoves(Color) List~Move~
+        +capturesFromPosition(Position) List~Move~
         +copy() Board
     }
     class MoveStrategy {
         <<interface>>
-        +chooseMove(Board, Color) Move
+        +chooseMove(Board, List~Move~, Color) Move
     }
 
     Board o-- Piece : holds
@@ -57,6 +67,11 @@ classDiagram
     MoveStrategy ..> Move : returns
     MoveStrategy ..> Board : reads
 ```
+
+## Game flow (State pattern)
+The game moves through these states. White always starts; a capture that can be continued with the same piece leads to a multi-jump before the turn passes.
+
+![State diagram of the game flow](docs/state-diagram.png)
 
 # Team
 
